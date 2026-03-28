@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All India Travels - Luxury Sleeper Coach Tours</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        header {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #764ba2;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: #764ba2;
+        }
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px;
+        }
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .cta-button {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255,107,107,0.4);
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255,107,107,0.6);
+        }
+        .section {
+            padding: 5rem 0;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .features {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .buses-section {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+        }
+        .buses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .bus-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            position: relative;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+        }
+        .bus-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+        .bus-image {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .bus-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(102,126,234,0.8), rgba(118,75,162,0.8));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .bus-card:hover .bus-image::before {
+            opacity: 1;
+        }
+        .bus-overlay {
+            position: absolute;
+            bottom: 1rem;
+            left: 1rem;
+            right: 1rem;
+            color: white;
+            z-index: 2;
+            background: rgba(0,0,0,0.7);
+            padding: 1rem;
+            border-radius: 10px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s;
+        }
+        .bus-card:hover .bus-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .bus-info {
+            padding: 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .bus-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #764ba2;
+            margin-bottom: 1rem;
+        }
+        .route {
+            color: #666;
+            margin-bottom: 1rem;
+            font-weight: 500;
+            flex-grow: 1;
+        }
+        .price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ff6b6b;
+            margin-bottom: 1.5rem;
+        }
+        .includes {
+            background: #f8f9ff;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+        .book-btn {
+            width: 100%;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: auto;
+        }
+        .book-btn:hover {
+            transform: scale(1.05);
+        }
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 5rem;
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .buses-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">?? All India Travels</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#buses">Our Buses</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Luxury Sleeper Coach Tours</h1>
+            <p>Discover India in Ultimate Comfort - All Inclusive Tours</p>
+            <a href="#buses" class="cta-button">Explore Our Tours</a>
+        </div>
+    </section>
+
+    <section id="features" class="section features">
+        <div class="container">
+            <h2 class="section-title">What's Included</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">???</div>
+                    <h3>3 Meals Daily</h3>
+                    <p>Breakfast, Lunch & Dinner included</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">??</div>
+                    <h3>Premium Hotels</h3>
+                    <p>4-5 Star accommodations</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">???</div>
+                    <h3>Luxury Sleepers</h3>
+                    <p>AC Double/ Single Berth Coaches</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">??</div>
+                    <h3>All Basic Needs</h3>
+                    <p>Water, Snacks, Toiletries provided</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">???</div>
+                    <h3>24/7 Support</h3>
+                    <p>Professional guides & support</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">???</div>
+                    <h3>All Entry Fees</h3>
+                    <p>Sightseeing tickets included</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="buses" class="section buses-section">
+        <div class="container">
+            <h2 class="section-title">Our Luxury Sleeper Tours</h2>
+            <div class="buses-grid">
+                <div class="bus-card">
+                    <div class="bus-image" style="background-image: url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');"></div>
+                    <div class="bus-overlay">
+                        <h4>Luxury Volvo Sleeper</h4>
+                        <p>24 Berth AC Coach</p>
+                    </div>
+                    <div class="bus-info">
+                        <div class="bus-name">Bus 1: Golden Triangle</div>
+                        <div class="route">Delhi ? Agra ? Jaipur ? Delhi (5 Days)</div>
+                        <div class="price">?18,999</div>
+                        <div class="includes">
+                            ? 3 Meals Daily | ? 4-Star Hotels | ? Taj Mahal
+                        </div>
+                        <button class="book-btn">Book Now</button>
+                    </div>
+                </div>
+
+                <div class="bus-card">
+                    <div class="bus-image" style="background-image: url('https://images.unsplash.com/photo-1571896349840-0d711e84a553?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');"></div>
+                    <div class="bus-overlay">
+                        <h4>Scania Luxury Coach</h4>
+                        <p>36 Berth AC Sleeper</p>
+                    </div>
+                    <div class="bus-info">
+                        <div class="bus-name">Bus 2: Rajasthan Royals</div>
+                        <div class="route">Delhi ? Udaipur ? Jodhpur ? Jaisalmer ? Delhi (7 Days)</div>
+                        <div class="price">?26,999</div>
+                        <div class="includes">
+                            ? 3 Meals Daily | ? 4-Star Hotels | ? Camel Safari
+                        </div>
+                        <button class="book-btn">Book Now</button>
+                    </div>
+                </div>
+
+                <div class="bus-card">
+                    <div class="bus-image" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');"></div>
+                    <div class="bus-overlay">
+                        <h4>Mercedes Benz Sleeper</h4>
+                        <p>20 Berth Premium</p>
+                    </div>
+                    <div class="bus-info">
+                        <div class="bus-name">Bus 3: Kerala Backwaters</div>
+                        <div class="route">Kochi ? Munnar ? Alleppey ? Kovalam (6 Days)</div>
+                        <div class="price">?22,999</div>
+                        <div class="includes">
+                            ? 3 Meals Daily | ? Houseboat Stay | ? Ayurveda
+                        </div>
+                        <button class="book-btn">Book Now</button>
+                    </div>
+                </div>
+
+                <div class="bus-card">
+                    <div class="bus-image" style="background-image: url('https://images.unsplash.com/photo-1558618047-3c8c76bbb17e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');"></div>
+                    <div class="bus-overlay">
+                        <h4>Volvo Multi-Axle</h4>
+                        <p>24 Berth AC Coach</p>
+                    </div>
+                    <div class="bus-info">
+                        <div class="bus-name">Bus 4: Himalayan Heights</div>
+                        <div class="route">Delhi ? Manali ? Shimla ? Chandigarh (5 Days)</div>
+                        <div class="price">?19,999</div>
+                        <div class="includes">
+                            ? 3 Meals Daily | ? Snow Activities | ? Cable Car
+                        </div>
+                        <button class="book-btn">Book Now</button>
+                    </div>
+                </div>
+
+                <div class="bus-card">
+                    <div class="bus-image" style="background-image: url('https://images.unsplash.com/photo-1564426157194-337d96a8ec87?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');"></div>
+                    <div class="bus-overlay">
+                        <h4>AC Sleeper Coach</h4>
+                        <p>32 Berth Luxury</p>
+                    </div>
+                    <div class="bus-info">
+                        <div class="bus-name">Bus 5: Goa Beach Bliss</div>
+                        <div class="route">Mumbai ? Goa ? Return (4 Days)</div>
+                        <div class="price">?14,999</div>
+                        <div class="includes">
+                            ? 3 Meals Daily | ? Beach Resort | ? Water Sports
+                        </div>
+                        <button class="book-btn">Book Now</button>
+                    </div>
+                </div>
+
+                <div class="bus-card">
+                    <div class="bus-image" style="background-image: url('https://images.unsplash.com/photo-1502877338535-766e3a6052c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');"></div>
+                    <div class="bus-overlay">
+                        <h4>Premium Sleeper</h4>
+                        <p>28 Berth AC Coach</p>
+                    </div>
+                    <div class="bus-info">
+                        <div class="bus-name">Bus 6: Spiritual South</div>
+                        <div class="route">Chennai ? Madurai ? Rameshwaram ? Kanyakumari (5 Days)</div>
+                        <div class="price">?17,999</div>
+                        <div class="includes">
+                            ? 3 Meals Daily | ? Temple Darshan | ? Boat Ride
+                        </div>
+                        <button class="book-btn">Book Now</button>
+                    </div>
+                </div>
+
+                <div class="bus-card">
+                    <div class="bus-image" style="background-image: url('https://images.unsplash.com/photo-1578998145028-66d6f35c27e5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');"></div>
+                    <div class="bus-overlay">
+                        <h4>High-End Volvo</h4>
+                        <p>24 Berth Luxury</p>
+                    </div>
+                    <div class="bus-info">
+                        <div class="bus-name">Bus 7: Ladakh Adventure</div>
+                        <div class="route">Delhi ? Leh ? Nubra ? Pangong ? Delhi (8 Days)</div>
+                        <div class="price">?34,999</div>
+                        <div class="includes">
+                            ? 3 Meals Daily | ? Adventure Activities | ? Permit Fees
+                        </div>
+                        <button class="book-btn">Book Now</button>
+                    </div>
+                </div>
+
+                <div class="bus-card">
+                    <div class="bus-image" style="background-image: url('https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');"></div>
+                    <div class="bus-overlay">
+                        <h4>Scania Sleeper</h4>
+                        <
